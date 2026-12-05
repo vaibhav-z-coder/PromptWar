@@ -124,9 +124,15 @@ export function useTutorSession() {
           }),
         });
 
-        const data = await res.json();
+        const rawBody = await res.text();
+        let data = {};
+        try {
+          data = rawBody ? JSON.parse(rawBody) : {};
+        } catch {
+          data = {};
+        }
         if (!res.ok) {
-          throw new Error(data.error || 'Tutor request failed');
+          throw new Error(data.error || `Tutor request failed (HTTP ${res.status})`);
         }
 
         applyServerResponse(displayText, data);

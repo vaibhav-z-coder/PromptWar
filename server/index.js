@@ -15,7 +15,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
-export function createApp({ aiEvaluator } = {}) {
+export function createApp({ aiEvaluator, serveStatic = true } = {}) {
   const app = express();
   const store = new TutorSessionStore();
 
@@ -84,7 +84,7 @@ export function createApp({ aiEvaluator } = {}) {
     }
   });
 
-  if (existsSync(DIST_DIR)) {
+  if (serveStatic && existsSync(DIST_DIR)) {
     app.use(express.static(DIST_DIR));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(DIST_DIR, 'index.html'));
